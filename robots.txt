@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lukazdourado-boop.github.io/dourado-gesso-3d-luxo/sitemap.xml
