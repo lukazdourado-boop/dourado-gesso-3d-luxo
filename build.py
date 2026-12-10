@@ -34,7 +34,7 @@ ICON_PIN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="
 NAV = [("Início", "index.html#inicio"), ("Modelos", "index.html#modelos"), ("Serviços", "index.html#servicos"),
        ("Calculadora", "index.html#calculadora"), ("Sobre", "index.html#sobre"), ("Blog", "blog/index.html"), ("Contato", "index.html#contato")]
 
-def head(titulo, desc, root="", path="", extra="", og_img="img/petalas-hero.webp", tipo="website"):
+def head(titulo, desc, root="", path="", extra="", og_img="img/sala-tv.webp", tipo="website"):
     url = f"{SITE_URL}/{path}"
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -45,7 +45,7 @@ def head(titulo, desc, root="", path="", extra="", og_img="img/petalas-hero.webp
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#05070c">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{NOME}">
@@ -58,7 +58,7 @@ def head(titulo, desc, root="", path="", extra="", og_img="img/petalas-hero.webp
 <link rel="apple-touch-icon" href="{root}img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}estilo.css">
 {extra}
 </head>
@@ -146,7 +146,7 @@ def home():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     biz_ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": NOME,
         "description": "Instalação de gesso 3D, ripados e painéis decorativos em Brasília, Distrito Federal e Entorno.",
-        "url": SITE_URL + "/", "image": SITE_URL + "/img/petalas-hero.webp", "logo": SITE_URL + "/img/logo-marca.png",
+        "url": SITE_URL + "/", "image": SITE_URL + "/img/sala-tv.webp", "logo": SITE_URL + "/img/logo-marca.png",
         "telephone": "+" + WHATS, "sameAs": [IG],
         "address": {"@type": "PostalAddress", "addressLocality": "Novo Gama", "addressRegion": "GO", "addressCountry": "BR"},
         "areaServed": [{"@type": "AdministrativeArea", "name": "Distrito Federal"}, {"@type": "AdministrativeArea", "name": "Entorno do Distrito Federal"}],
@@ -160,62 +160,72 @@ def home():
     posts = "".join(f"""<a class="post-card rv" href="blog/{a['slug']}.html"><div class="post-img"><img src="{a['img']}" alt="{e(a['alt'])}" loading="lazy" width="600" height="400"></div><div class="post-tx"><span class="tag">{e(a['cat'])}</span><h3>{e(a['titulo'])}</h3><p>{e(a['resumo'])}</p><span class="mais">Ler artigo →</span></div></a>""" for a in ARTIGOS[:3])
     h += f"""
 <section class="hero" id="inicio">
-  <div class="wrap hero-grid">
-    <div class="hero-tx">
-      <p class="eyebrow">Gesso 3D · Ripados · Painéis decorativos</p>
-      <h1>Sua parede como <em>obra de arte</em></h1>
-      <p class="lead">Gesso 3D com acabamento de alto padrão para salas, quartos e recepções. Brasília, Novo Gama e todo o Entorno.</p>
-      <div class="hero-cta">
-        <a class="btn btn-ouro" href="#calculadora">Calcular meu orçamento</a>
-        <a class="btn btn-linha" href="{wa('Olá! Vim pelo site e gostaria de um orçamento de gesso 3D.')}" target="_blank" rel="noopener">{ICON_WA} Falar no WhatsApp</a>
-      </div>
-      <ul class="hero-fatos"><li><b>Todo o DF</b> e Entorno</li><li><b>Orçamento</b> online na hora</li><li><b>Instalação</b> com acabamento impecável</li></ul>
+  <div class="hero-bg"><img src="img/sala-tv.webp" alt="Sala moderna com parede de gesso 3D iluminada por LED embutido atrás da TV" fetchpriority="high" width="1672" height="941"></div>
+  <div class="hero-fx" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="chip"><i></i> Atendemos todo o DF e Entorno</p>
+    <h1>Paredes de gesso 3D que viram <em>experiência</em></h1>
+    <p class="lead">Relevo, luz e acabamento de alto padrão para transformar a sua sala em um ambiente que impressiona. Instalação em Brasília, Novo Gama e região.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ouro" href="#calculadora">Calcular meu orçamento</a>
+      <a class="btn btn-linha" href="{wa('Olá! Vim pelo site e gostaria de um orçamento de gesso 3D.')}" target="_blank" rel="noopener">{ICON_WA} Falar no WhatsApp</a>
     </div>
-    <div class="hero-vis" aria-hidden="false">
-      <div class="arco"><img src="img/petalas-hero.webp" alt="Parede de gesso 3D modelo Pétalas com iluminação de LED embutida" fetchpriority="high" width="1254" height="1254"></div>
-      <div class="hv-cor"><img src="img/petalas-verde.webp" alt="Gesso 3D Pétalas com pintura verde" width="941" height="941"></div>
-      <div class="hv-selo"><b>Pétalas</b><span>Modelo mais pedido</span></div>
-    </div>
+    <ul class="hero-fatos">
+      <li><b>R$ {PRECO_M2}<small>/m²</small></b><span>Valor de referência</span></li>
+      <li><b>1 ano+</b><span>De experiência</span></li>
+      <li><b>DF + Entorno</b><span>Área de atendimento</span></li>
+    </ul>
   </div>
+  <div class="hud" aria-hidden="true"><span class="hud-d"></span><div><b>Modelo Diamante</b><small>LED embutido · acabamento branco</small></div></div>
   <a class="rolar" href="#modelos" aria-label="Rolar para baixo"><span></span></a>
 </section>
 
+<div class="faixa" aria-hidden="true"><div class="faixa-in"><span>Gesso 3D</span><span>Ripados</span><span>Painéis decorativos</span><span>Iluminação embutida</span><span>Pétalas</span><span>Mini Colina</span><span>Diamante</span><span>Gesso 3D</span><span>Ripados</span><span>Painéis decorativos</span><span>Iluminação embutida</span><span>Pétalas</span><span>Mini Colina</span><span>Diamante</span></div></div>
+
 <section class="sec" id="modelos">
   <div class="wrap">
-    <header class="sec-h rv"><p class="eyebrow">Coleção</p><h2>Modelos que valorizam a sua parede</h2><p class="mut">Cada peça é moldada em gesso e instalada com precisão. A luz faz o resto.</p></header>
+    <header class="sec-h rv"><p class="eyebrow">// Coleção</p><h2>Escolha o relevo da <em>sua parede</em></h2><p class="mut">Cada peça é moldada em gesso e instalada com precisão. A luz faz o resto.</p></header>
     <div class="modelos">
       <article class="modelo rv">
-        <div class="modelo-img"><img src="img/petalas-hero.webp" alt="Parede revestida com gesso 3D modelo Pétalas" loading="lazy" width="900" height="900"></div>
-        <div class="modelo-tx"><span class="num">01</span><h3>Pétalas</h3><p>Relevo que lembra uma flor, com curvas suaves e muito jogo de luz e sombra. Clássico atemporal para sala de estar, hall e cabeceira.</p><a class="mais" href="{wa('Olá! Tenho interesse no modelo Pétalas de gesso 3D.')}" target="_blank" rel="noopener">Quero este modelo →</a></div>
+        <div class="modelo-img"><img src="img/petalas-parede.webp" alt="Parede revestida com gesso 3D modelo Pétalas em corredor" loading="lazy" width="1000" height="1000"></div>
+        <div class="modelo-tx"><span class="num">01</span><h3>Pétalas</h3><p>Relevo que lembra uma flor, com curvas suaves e muito jogo de luz e sombra. Clássico atemporal para sala, hall e cabeceira.</p><a class="mais" href="{wa('Olá! Tenho interesse no modelo Pétalas de gesso 3D.')}" target="_blank" rel="noopener">Quero este modelo →</a></div>
       </article>
-      <article class="modelo modelo-inv rv">
-        <div class="modelo-img colina" role="img" aria-label="Ilustração do modelo Mini Colina de gesso 3D"><span>Ilustração</span></div>
-        <div class="modelo-tx"><span class="num">02</span><h3>Mini Colina</h3><p>Ondulações compactas que lembram pequenas colinas. Textura discreta e elegante, ideal para quem quer sofisticação sem exagero.</p><a class="mais" href="{wa('Olá! Tenho interesse no modelo Mini Colina de gesso 3D.')}" target="_blank" rel="noopener">Quero este modelo →</a></div>
+      <article class="modelo rv">
+        <div class="modelo-img"><img src="img/colinas.webp" alt="Parede com gesso 3D modelo Mini Colina em tom cinza" loading="lazy" width="1000" height="1000"></div>
+        <div class="modelo-tx"><span class="num">02</span><h3>Mini Colina</h3><p>Facetas compactas que lembram pequenas colinas. Textura marcante e elegante, que ganha profundidade com a iluminação certa.</p><a class="mais" href="{wa('Olá! Tenho interesse no modelo Mini Colina de gesso 3D.')}" target="_blank" rel="noopener">Quero este modelo →</a></div>
       </article>
+      <article class="modelo rv">
+        <div class="modelo-img"><img src="img/diamante-jantar.webp" alt="Sala de jantar com parede de gesso 3D modelo Diamante" loading="lazy" width="896" height="1000"></div>
+        <div class="modelo-tx"><span class="num">03</span><h3>Diamante</h3><p>Facetas em estrela que refletem a luz de formas diferentes ao longo do dia. Ótimo para painel de TV e salas de jantar.</p><a class="mais" href="{wa('Olá! Tenho interesse no modelo Diamante de gesso 3D.')}" target="_blank" rel="noopener">Quero este modelo →</a></div>
+      </article>
+    </div>
+    <div class="bento rv">
+      <figure class="b1"><img src="img/sala-sofa.webp" alt="Sala de estar com parede de gesso 3D branca atrás do sofá e spots de luz" loading="lazy" width="1000" height="1000"><figcaption>Sala de estar</figcaption></figure>
+      <figure class="b2"><img src="img/petalas-hero.webp" alt="Parede de gesso 3D Pétalas com iluminação de LED" loading="lazy" width="1254" height="1254"><figcaption>Pétalas com LED</figcaption></figure>
+      <figure class="b3"><img src="img/petalas-verde.webp" alt="Gesso 3D Pétalas com pintura verde" loading="lazy" width="941" height="941"><figcaption>Pintura sob medida</figcaption></figure>
     </div>
     <div class="peca-faixa rv">
       <img src="img/pecas-petalas.webp" alt="Peças de gesso 3D modelo Pétalas prontas para instalação" loading="lazy" width="941" height="1672">
-      <div><p class="eyebrow">Peça por peça</p><h3>Gesso moldado com cuidado</h3><p>Cada placa é produzida com acabamento uniforme, bordas bem definidas e relevo preciso. Isso garante encaixe perfeito na parede e um resultado que impressiona de perto e de longe.</p><p>Também fazemos o acabamento colorido: a mesma parede pode ganhar tons como verde, grafite ou areia, combinando com a sua decoração.</p></div>
-      <img class="cor" src="img/petalas-verde.webp" alt="Exemplo de gesso 3D Pétalas com pintura verde e iluminação embutida" loading="lazy" width="941" height="941">
+      <div><p class="eyebrow">// Peça por peça</p><h3>Gesso moldado com cuidado</h3><p>Cada placa é produzida com acabamento uniforme, bordas bem definidas e relevo preciso. Isso garante encaixe perfeito na parede e um resultado que impressiona de perto e de longe.</p><p>Também fazemos o acabamento colorido: a mesma parede pode ganhar tons como verde, grafite ou areia, combinando com a sua decoração.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec sec-esc" id="servicos">
   <div class="wrap">
-    <header class="sec-h rv"><p class="eyebrow">Serviços</p><h2>O que fazemos</h2></header>
+    <header class="sec-h rv"><p class="eyebrow">// Serviços</p><h2>O que fazemos</h2></header>
     <div class="servicos">
-      <article class="serv rv"><span class="serv-n">I</span><h3>Gesso 3D</h3><p>Revestimento de paredes com placas em alto relevo, rejunte e acabamento. Ideal para a parede principal da sala.</p></article>
-      <article class="serv rv"><span class="serv-n">II</span><h3>Ripados</h3><p>Ripas decorativas que trazem calor e elegância, ótimas para painéis de TV, cabeceiras e divisórias.</p></article>
-      <article class="serv rv"><span class="serv-n">III</span><h3>Painéis decorativos</h3><p>Composições sob medida para valorizar recepções, escritórios, lojas e ambientes residenciais.</p></article>
-      <article class="serv rv"><span class="serv-n">IV</span><h3>Iluminação embutida</h3><p>Fitas de LED e spots posicionados para realçar o relevo e criar atmosfera de galeria.</p></article>
+      <article class="serv rv"><span class="serv-n">01</span><h3>Gesso 3D</h3><p>Revestimento de paredes com placas em alto relevo, rejunte e acabamento. Ideal para a parede principal da sala.</p></article>
+      <article class="serv rv"><span class="serv-n">02</span><h3>Ripados</h3><p>Ripas decorativas que trazem calor e elegância, ótimas para painéis de TV, cabeceiras e divisórias.</p></article>
+      <article class="serv rv"><span class="serv-n">03</span><h3>Painéis decorativos</h3><p>Composições sob medida para valorizar recepções, escritórios, lojas e ambientes residenciais.</p></article>
+      <article class="serv rv"><span class="serv-n">04</span><h3>Iluminação embutida</h3><p>Fitas de LED e spots posicionados para realçar o relevo e criar atmosfera de galeria.</p></article>
     </div>
   </div>
 </section>
 
 <section class="sec" id="obras">
   <div class="wrap">
-    <header class="sec-h rv"><p class="eyebrow">Trabalhos</p><h2>Instalações em andamento</h2><p class="mut">Registros reais de obras do dia a dia. Veja mais no Instagram.</p></header>
+    <header class="sec-h rv"><p class="eyebrow">// Trabalhos</p><h2>Instalações em andamento</h2><p class="mut">Registros reais de obras do dia a dia. Veja mais no Instagram.</p></header>
     <div class="galeria">
       <figure class="rv"><img src="img/obra-1.webp" alt="Instalação de gesso 3D Pétalas em parede com spots embutidos" loading="lazy" width="1600" height="774"><figcaption>Instalação em parede com spots embutidos</figcaption></figure>
       <figure class="rv"><img src="img/obra-2.webp" alt="Parede de gesso 3D Pétalas sendo instalada em sala" loading="lazy" width="1600" height="774"><figcaption>Parede principal em instalação</figcaption></figure>
@@ -226,7 +236,7 @@ def home():
 <section class="sec sec-calc" id="calculadora">
   <div class="wrap calc-grid">
     <div class="rv">
-      <p class="eyebrow">Orçamento online</p>
+      <p class="eyebrow">// Orçamento online</p>
       <h2>Calcule o valor do seu gesso 3D</h2>
       <p class="mut">Informe as medidas da parede e veja uma estimativa na hora. O valor de referência é de <b>R$ {PRECO_M2},00 por m²</b>.</p>
       <ul class="check"><li>Resultado instantâneo, sem compromisso</li><li>Envie a estimativa direto pelo WhatsApp</li><li>Valor final confirmado após avaliação do local</li></ul>
@@ -245,7 +255,7 @@ def home():
       </div>
       <label>Outras paredes? Some aqui a área extra (m²) <small>(opcional)</small><input id="c-extra" inputmode="decimal" placeholder="Ex.: 6" autocomplete="off"></label>
       <label>Modelo
-        <select id="c-modelo"><option>Pétalas</option><option>Mini Colina</option><option>Ainda não sei</option></select>
+        <select id="c-modelo"><option>Pétalas</option><option>Mini Colina</option><option>Diamante</option><option>Ainda não sei</option></select>
       </label>
       <div class="calc-res" aria-live="polite">
         <div><span>Área</span><b id="r-area">0 m²</b></div>
@@ -260,7 +270,7 @@ def home():
 
 <section class="sec" id="como">
   <div class="wrap">
-    <header class="sec-h rv"><p class="eyebrow">Como funciona</p><h2>Do primeiro contato à parede pronta</h2></header>
+    <header class="sec-h rv"><p class="eyebrow">// Como funciona</p><h2>Do primeiro contato à parede pronta</h2></header>
     <ol class="passos">
       <li class="rv"><b>01</b><h3>Conversa</h3><p>Você chama no WhatsApp e conta o que imagina para o ambiente.</p></li>
       <li class="rv"><b>02</b><h3>Orçamento</h3><p>Com as medidas e fotos, enviamos o valor e o prazo combinados.</p></li>
@@ -272,7 +282,7 @@ def home():
 
 <section class="sec sec-esc" id="sobre">
   <div class="wrap-s sobre rv">
-    <p class="eyebrow">Sobre a Dourado Gesso 3D</p>
+    <p class="eyebrow">// Sobre a Dourado Gesso 3D</p>
     <h2>Dedicação em cada parede</h2>
     <p>Temos um ano de experiência com gesso 3D. Começamos por acaso e tomamos gosto pela profissão. Por isso, todo trabalho é feito com muito profissionalismo e dedicação, para entregar sempre o melhor resultado.</p>
     <p>Somos de Novo Gama (GO) e atendemos em todo o Distrito Federal e Entorno. Você fala direto com quem executa o serviço, do orçamento até a entrega.</p>
@@ -283,7 +293,7 @@ def home():
 
 <section class="sec" id="blog">
   <div class="wrap">
-    <header class="sec-h rv"><p class="eyebrow">Blog</p><h2>Ideias e guias sobre gesso 3D</h2><p class="mut">Conteúdo para você decidir com segurança.</p></header>
+    <header class="sec-h rv"><p class="eyebrow">// Blog</p><h2>Ideias e guias sobre gesso 3D</h2><p class="mut">Conteúdo para você decidir com segurança.</p></header>
     <div class="posts">{posts}</div>
     <p class="centro"><a class="btn btn-linha" href="blog/index.html">Ver todos os artigos</a></p>
   </div>
@@ -292,14 +302,14 @@ def home():
 <section class="sec sec-ig" id="instagram">
   <div class="wrap ig-box rv">
     <div class="ig-ic">{ICON_IG}</div>
-    <div><p class="eyebrow">Instagram</p><h2>@{INSTA}</h2><p class="mut">Vídeos de instalação, antes e depois e novidades. Siga e acompanhe de perto o nosso trabalho.</p></div>
+    <div><p class="eyebrow">// Instagram</p><h2>@{INSTA}</h2><p class="mut">Vídeos de instalação, antes e depois e novidades. Siga e acompanhe de perto o nosso trabalho.</p></div>
     <a class="btn btn-ouro" href="{IG}" target="_blank" rel="noopener">{ICON_IG} Seguir no Instagram</a>
   </div>
 </section>
 
 <section class="sec" id="faq">
   <div class="wrap faq">
-    <header class="sec-h rv"><p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2></header>
+    <header class="sec-h rv"><p class="eyebrow">// Dúvidas</p><h2>Perguntas frequentes</h2></header>
     <div class="rv">{faq_html}</div>
   </div>
 </section>
@@ -307,7 +317,7 @@ def home():
 <section class="sec sec-esc" id="contato">
   <div class="wrap contato">
     <div class="rv">
-      <p class="eyebrow">Contato</p>
+      <p class="eyebrow">// Contato</p>
       <h2>Vamos conversar sobre a sua parede</h2>
       <p class="mut">Atendemos todo o Distrito Federal e Entorno. Preencha o formulário e abriremos uma conversa no WhatsApp, ou fale direto por um dos canais.</p>
       <ul class="canais">
@@ -373,7 +383,7 @@ def blog():
              root="../", path="blog/index.html")
     h += topo("../")
     cards = "".join(f"""<a class="post-card" href="{a['slug']}.html"><div class="post-img"><img src="../{a['img']}" alt="{e(a['alt'])}" loading="lazy" width="600" height="400"></div><div class="post-tx"><span class="tag">{e(a['cat'])}</span><h2>{e(a['titulo'])}</h2><p>{e(a['resumo'])}</p><span class="mais">Ler artigo →</span></div></a>""" for a in ARTIGOS)
-    h += f"""<section class="sec pg-topo"><div class="wrap"><header class="sec-h"><p class="eyebrow">Blog</p><h1>Tudo sobre gesso 3D</h1><p class="mut">Guias práticos para decorar com sofisticação e decidir com segurança.</p></header><div class="posts">{cards}</div></div></section>"""
+    h += f"""<section class="sec pg-topo"><div class="wrap"><header class="sec-h"><p class="eyebrow">// Blog</p><h1>Tudo sobre gesso 3D</h1><p class="mut">Guias práticos para decorar com sofisticação e decidir com segurança.</p></header><div class="posts">{cards}</div></div></section>"""
     h += rodape("../")
     write("blog/index.html", h)
 
