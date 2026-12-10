@@ -160,16 +160,22 @@ def home():
     posts = "".join(f"""<a class="post-card rv" href="blog/{a['slug']}.html"><div class="post-img"><img src="{a['img']}" alt="{e(a['alt'])}" loading="lazy" width="600" height="400"></div><div class="post-tx"><span class="tag">{e(a['cat'])}</span><h3>{e(a['titulo'])}</h3><p>{e(a['resumo'])}</p><span class="mais">Ler artigo →</span></div></a>""" for a in ARTIGOS[:3])
     h += f"""
 <section class="hero" id="inicio">
-  <div class="hero-bg"><img src="img/petalas-hero.webp" alt="Parede de gesso 3D modelo Pétalas com iluminação de LED embutida" fetchpriority="high" width="1254" height="1254"></div>
-  <div class="wrap hero-in">
-    <p class="eyebrow">Gesso 3D · Ripados · Painéis decorativos</p>
-    <h1>Transformamos ambientes comuns em <em>espaços sofisticados</em></h1>
-    <p class="lead">Revestimento de gesso 3D com acabamento impecável para salas, quartos e recepções. Brasília, Novo Gama e todo o Entorno.</p>
-    <div class="hero-cta">
-      <a class="btn btn-ouro" href="#calculadora">Calcular meu orçamento</a>
-      <a class="btn btn-linha" href="{wa('Olá! Vim pelo site e gostaria de um orçamento de gesso 3D.')}" target="_blank" rel="noopener">{ICON_WA} Falar no WhatsApp</a>
+  <div class="wrap hero-grid">
+    <div class="hero-tx">
+      <p class="eyebrow">Gesso 3D · Ripados · Painéis decorativos</p>
+      <h1>Sua parede como <em>obra de arte</em></h1>
+      <p class="lead">Gesso 3D com acabamento de alto padrão para salas, quartos e recepções. Brasília, Novo Gama e todo o Entorno.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ouro" href="#calculadora">Calcular meu orçamento</a>
+        <a class="btn btn-linha" href="{wa('Olá! Vim pelo site e gostaria de um orçamento de gesso 3D.')}" target="_blank" rel="noopener">{ICON_WA} Falar no WhatsApp</a>
+      </div>
+      <ul class="hero-fatos"><li><b>Todo o DF</b> e Entorno</li><li><b>Orçamento</b> online na hora</li><li><b>Instalação</b> com acabamento impecável</li></ul>
     </div>
-    <ul class="hero-fatos"><li><b>1 ano</b> de experiência</li><li><b>Todo o DF</b> e Entorno</li><li><b>Atendimento</b> direto com o profissional</li></ul>
+    <div class="hero-vis" aria-hidden="false">
+      <div class="arco"><img src="img/petalas-hero.webp" alt="Parede de gesso 3D modelo Pétalas com iluminação de LED embutida" fetchpriority="high" width="1254" height="1254"></div>
+      <div class="hv-cor"><img src="img/petalas-verde.webp" alt="Gesso 3D Pétalas com pintura verde" width="941" height="941"></div>
+      <div class="hv-selo"><b>Pétalas</b><span>Modelo mais pedido</span></div>
+    </div>
   </div>
   <a class="rolar" href="#modelos" aria-label="Rolar para baixo"><span></span></a>
 </section>
@@ -265,16 +271,13 @@ def home():
 </section>
 
 <section class="sec sec-esc" id="sobre">
-  <div class="wrap sobre">
-    <div class="sobre-foto rv"><img src="img/lucas.webp" alt="Lucas Dourado, fundador da Dourado Gesso 3D, de uniforme branco com a logo da empresa" loading="lazy" width="900" height="1214"></div>
-    <div class="rv">
-      <p class="eyebrow">Sobre</p>
-      <h2>Prazer, sou o Lucas</h2>
-      <p>Tenho um ano de experiência com gesso 3D. Comecei por acaso e tomei gosto pela profissão. Por isso, todo trabalho é feito com muito profissionalismo e dedicação, para entregar sempre o melhor resultado.</p>
-      <p>Moro em Novo Gama (GO) e atendo em todo o Distrito Federal e Entorno. Quando você fecha com a Dourado Gesso 3D, fala direto comigo, do orçamento até a entrega.</p>
-      <ul class="valores"><li><b>Capricho</b><span>Alinhamento e acabamento conferidos em cada peça.</span></li><li><b>Transparência</b><span>Valor e prazo combinados antes de começar.</span></li><li><b>Compromisso</b><span>Cuidado com o seu espaço, do início ao fim.</span></li></ul>
-      <a class="btn btn-ouro" href="{wa('Olá, Lucas! Vim pelo site e gostaria de conversar sobre um projeto.')}" target="_blank" rel="noopener">Falar com o Lucas</a>
-    </div>
+  <div class="wrap-s sobre rv">
+    <p class="eyebrow">Sobre a Dourado Gesso 3D</p>
+    <h2>Dedicação em cada parede</h2>
+    <p>Temos um ano de experiência com gesso 3D. Começamos por acaso e tomamos gosto pela profissão. Por isso, todo trabalho é feito com muito profissionalismo e dedicação, para entregar sempre o melhor resultado.</p>
+    <p>Somos de Novo Gama (GO) e atendemos em todo o Distrito Federal e Entorno. Você fala direto com quem executa o serviço, do orçamento até a entrega.</p>
+    <ul class="valores"><li><b>Capricho</b><span>Alinhamento e acabamento conferidos em cada peça.</span></li><li><b>Transparência</b><span>Valor e prazo combinados antes de começar.</span></li><li><b>Compromisso</b><span>Cuidado com o seu espaço, do início ao fim.</span></li></ul>
+    <a class="btn btn-ouro" href="{wa('Olá! Vim pelo site e gostaria de conversar sobre um projeto.')}" target="_blank" rel="noopener">Falar com a gente</a>
   </div>
 </section>
 
@@ -333,7 +336,7 @@ def home():
 def art_ld(a):
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["titulo"], "description": a["desc"],
           "image": f"{SITE_URL}/{a['img']}", "datePublished": a["data"], "dateModified": HOJE,
-          "author": {"@type": "Person", "name": "Lucas Dourado"},
+          "author": {"@type": "Organization", "name": NOME},
           "publisher": {"@type": "Organization", "name": NOME, "logo": {"@type": "ImageObject", "url": SITE_URL + "/img/logo-marca.png"}},
           "mainEntityOfPage": f"{SITE_URL}/blog/{a['slug']}.html"}
     return f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
@@ -353,7 +356,7 @@ def blog():
     <nav class="crumb" aria-label="Você está em"><a href="../index.html">Início</a> / <a href="index.html">Blog</a> / <span>{e(a['cat'])}</span></nav>
     <span class="tag">{e(a['cat'])}</span>
     <h1>{e(a['titulo'])}</h1>
-    <p class="meta">Por Lucas Dourado · <time datetime="{a['data']}">{data_br}</time> · {a['min']} min de leitura</p>
+    <p class="meta">Por Dourado Gesso 3D · <time datetime="{a['data']}">{data_br}</time> · {a['min']} min de leitura</p>
   </div></header>
   <div class="wrap-s"><img class="art-capa" src="../{a['img']}" alt="{e(a['alt'])}" width="1100" height="620"></div>
   <div class="wrap-s corpo">
@@ -388,7 +391,7 @@ def legais():
           "Como a Dourado Gesso 3D trata dados pessoais, em conformidade com a LGPD (Lei 13.709/2018).", f"""
 <p>A <b>{NOME}</b> ("nós") respeita a sua privacidade. Esta política explica quais dados podem ser tratados quando você usa este site e como exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 <h2>1. Quem é o controlador</h2>
-<p>Controlador: {NOME}, representada por Lucas Dourado, Novo Gama (GO). Contato para assuntos de privacidade: {CT}.</p>
+<p>Controlador: {NOME}, Novo Gama (GO). Contato para assuntos de privacidade: {CT}.</p>
 <h2>2. Dados que tratamos</h2>
 <ul><li><b>Dados que você informa:</b> nome, cidade/bairro e a mensagem digitada no formulário de contato ou na calculadora. Esses dados são usados apenas para montar uma mensagem de WhatsApp que <u>você</u> decide enviar. Este site não grava essas informações em servidor próprio.</li>
 <li><b>Dados de navegação:</b> ao acessar o site, o provedor de hospedagem pode registrar dados técnicos, como endereço IP, navegador e data/hora de acesso, para segurança e funcionamento.</li>
